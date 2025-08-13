@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env
+.env.*
+
+# Poetry
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
