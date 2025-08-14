@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
 
     # Application
-    API_V1_PREFIX: str = "/api/v1"
+    API_PREFIX: str = "/api/v1"
     PROJECT_NAME: str = "Salary Service"
     DEBUG: bool = False
 

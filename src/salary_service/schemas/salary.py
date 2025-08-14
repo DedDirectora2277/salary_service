@@ -10,7 +10,7 @@ class UserSalary(BaseModel):
     next_raise_date: datetime | None = None
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class SalaryUpdate(BaseModel):
