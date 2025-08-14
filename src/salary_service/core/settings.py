@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     # Application
     API_V1_PREFIX: str = "/api/v1"
     PROJECT_NAME: str = "Salary Service"
+    DEBUG: bool = False
 
     class Config:
         env_file = ".env"
