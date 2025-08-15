@@ -3,7 +3,7 @@ from sqlalchemy import select
 from fastapi import HTTPException, status
 from decimal import Decimal
 
-from ..db.models import User
+from ..db.models import User, UserRole
 from ..core.security import (
     verify_password,
     create_access_token,
@@ -32,7 +32,7 @@ class AuthService:
         user = User(
             username=user_create.username,
             hashed_password=hashed_password,
-            role=user_create.role,
+            role=UserRole.EMPLOYEE,
             salary=user_create.salary or Decimal("0.00"),
             next_raise_date=user_create.next_raise_date
         )

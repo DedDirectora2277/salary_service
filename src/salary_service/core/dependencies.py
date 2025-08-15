@@ -32,7 +32,7 @@ async def get_current_user(
         token: str = Depends(oauth2_scheme),
         user_service: UserService = Depends(get_user_service),
 ) -> User:
-    user_id = get_current_user_id(token)
+    user_id = await get_current_user_id(token)
     user = await user_service.get_user_by_id(user_id)
     return user
 

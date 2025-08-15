@@ -9,7 +9,6 @@ class UserCreate(BaseModel):
     """Schema for user creation."""
     username: str
     password: str
-    role: UserRole = UserRole.EMPLOYEE
     salary: Decimal | None = Decimal("0.00")
     next_raise_date: datetime | None = None
 
