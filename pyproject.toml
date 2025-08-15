@@ -39,4 +39,4 @@ build-backend = "poetry.core.masonry.api"
 
 
 [tool.poetry.scripts]
-create-admin = "src.cli:cli_app"
+create-admin = "src.salary_service.cli:cli_app"
