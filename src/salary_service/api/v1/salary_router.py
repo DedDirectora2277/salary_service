@@ -10,7 +10,7 @@ from ...schemas.salary import UserSalary, SalaryUpdate
 from ...services.salary_service import SalaryService
 
 
-router = APIRouter(prefix="/salary", tags=["Salaries"])
+router = APIRouter(prefix="/salaries", tags=["Salaries"])
 
 
 @router.get(
