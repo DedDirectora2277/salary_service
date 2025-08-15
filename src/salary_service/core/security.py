@@ -11,7 +11,9 @@ from .settings import settings
 
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl=f"{settings.API_PREFIX}/v1/auth/token"
+)
 
 
 def create_access_token(
@@ -29,7 +31,7 @@ def create_access_token(
     }
     return jwt.encode(
         to_encode,
-        settings.PRIVATE_KEY,
+        settings.PRIVATE_KEY.encode('utf-8'),
         algorithm=settings.ALGORITHM
     )
 
@@ -46,7 +48,7 @@ async def get_current_user_id(
     try:
         payload = jwt.decode(
             token,
-            settings.PUBLIC_KEY,
+            settings.PUBLIC_KEY.encode('utf-8'),
             algorithms=[settings.ALGORITHM]
         )
         user_id = payload.get("sub")

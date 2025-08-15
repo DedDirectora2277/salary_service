@@ -57,12 +57,12 @@ class UserService:
         ) -> UserRead:
         """Update user information."""
 
-        self._ensure_admin(
+        self.ensure_admin(
             current_user,
             "Only admins can update user information"
         )
 
-        user = await self._get_user_by_id(user_id)
+        user = await self.get_user_by_id(user_id)
 
         update_data = user_update.model_dump(exclude_unset=True)
 
@@ -82,18 +82,18 @@ class UserService:
 
     async def delete_user(self, user_id: int, current_user: User) -> None:
         """Delete a user by ID."""
-        self._ensure_admin(
+        self.ensure_admin(
             current_user,
             "Only admins can delete users"
         )
 
-        user = await self._get_user_by_id(user_id)
+        user = await self.get_user_by_id(user_id)
         await self.session.delete(user)
         await self.session.commit()
 
     async def get_all_users(self, current_user: User) -> list[UserRead]:
         """Get all users."""
-        self._ensure_admin(
+        self.ensure_admin(
             current_user,
             "Only admins can view all users"
         )

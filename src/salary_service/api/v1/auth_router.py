@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 
 from ...core.dependencies import get_auth_service
 from ...schemas.user import UserCreate, UserRead, Token
@@ -29,7 +29,7 @@ async def register_user(
     summary="Get an access token"
 )
 async def login(
-    form_data: OAuth2PasswordBearer = Depends(),
+    form_data: OAuth2PasswordRequestForm = Depends(),
     auth_service: AuthService = Depends(get_auth_service)
 ):
     """Authenticate a user and return a JWT token."""
