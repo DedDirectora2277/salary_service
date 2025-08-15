@@ -4,8 +4,8 @@ from logging.config import fileConfig
 from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
-from salary_service.core.settings import settings
-from salary_service.db.models import Base
+from src.salary_service.core.settings import settings
+from src.salary_service.db.models import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

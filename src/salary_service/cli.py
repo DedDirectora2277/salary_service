@@ -5,9 +5,9 @@ import typer
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from salary_service.db.models import User, UserRole
-from salary_service.db.session import AsyncSessionLocal
-from salary_service.core.security import get_password_hash
+from .db.models import User, UserRole
+from .db.session import AsyncSessionLocal
+from .core.security import get_password_hash
 
 
 cli_app = typer.Typer()
