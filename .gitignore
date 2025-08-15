@@ -16,3 +16,4 @@ venv/
 
 # Generated keys
 *.pem
+file
