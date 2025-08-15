@@ -74,7 +74,7 @@ docker-compose exec app poetry run alembic upgrade head
 Для управления пользователями вам нужен администратор. Выполните интерактивную CLI-команду:
 
 ```bash
-docker-compose exec app poetry run python -m salary_service
+docker-compose exec app poetry run create-admin
 ```
 Вам будет предложено ввести имя пользователя (по умолчанию `admin`) и пароль.
 
